@@ -696,7 +696,7 @@ section[data-num]::after{max-width:40vw;overflow:hidden}
   /* ---------- live patch/status strip ---------- */
   (function(){
     var el=document.getElementById("liveStrip");if(!el)return;
-    fetch("https://raw.githubusercontent.com/maynkraftjmay-lang/rift-mate-site/main/manifest.json",{cache:"no-cache"})
+    fetch("https://rift-mate-backend.riftmate.workers.dev/public/data-status",{cache:"no-cache"})
       .then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(function(m){
         var d=m.statsDate?new Date(m.statsDate+"T00:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}):"—";
