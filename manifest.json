@@ -1,0 +1,18 @@
+{
+  "version": "7.3h-2026.12.17.auto",
+  "patch": "7.3h",
+  "bundle": "bundle-7.3h-2026.12.17.auto.json",
+  "sha256": "8df41a1fba9350ef6b29b458a0e6ed4b49eaf0c1d6531451ef40a76d90bdad01",
+  "size": 148348,
+  "generatedAt": "2026-12-17T04:05:42.456339+00:00",
+  "statsDate": "2026-12-16",
+  "champions": 144,
+  "previous": {
+    "version": "7.3h-2026.12.16.1",
+    "patch": "7.3h",
+    "bundle": "bundle-7.3h-2026.12.16.1.json",
+    "sha256": "5340a91599ab8bc907f3da3e2c56246ffe227ed751db3e1ee65a2a804c8aa66d",
+    "size": 148456,
+    "generatedAt": "2026-12-16T19:48:19.941167+00:00"
+  }
+}
