@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rift Mate — رفيقك الذكي في Wild Rift</title>
+<meta name="description" content="Rift Mate: درافت ذكي، كونترات دقيقة، وذكاء اصطناعي محلي بالعربي للعبة Wild Rift. حمّل أحدث نسخة الآن.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="keywords" content="Wild Rift, Rift Mate, درافت, كونترات, وايلد ريفت, ذكاء اصطناعي">
+<meta name="theme-color" content="#0b0714">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rift Mate — رفيقك الذكي في Wild Rift">
+<meta property="og:description" content="درافت ذكي، كونترات دقيقة، وذكاء اصطناعي بالعربي. حمّل أحدث نسخة مجانًا.">
+<meta property="og:image" content="assets/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rift Mate — رفيقك الذكي في Wild Rift">
+<meta name="twitter:description" content="درافت محسوب رقم برقم وكونترات لكل بطل.">
+<meta name="twitter:image" content="assets/icon.png">
+<style>
+:root{
+  --bg:#0b0714; --card:#1a1033; --card2:#211445;
+  --violet:#7c3aed; --violet2:#a78bfa; --gold:#e8c15a; --gold2:#f5d67b;
+  --text:#f3efff; --muted:#b8aede; --border:rgba(167,139,250,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
+#progress{position:fixed;top:0;right:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--gold),var(--violet2))}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55;
+  background:
+    radial-gradient(520px 380px at 82% 8%,rgba(124,58,237,.55),transparent 65%),
+    radial-gradient(460px 340px at 8% 38%,rgba(232,193,90,.20),transparent 65%),
+    radial-gradient(620px 460px at 55% 105%,rgba(91,33,182,.5),transparent 65%);
+  animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,2.5%,0) scale(1.08)}}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,7,20,.72);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem}
+.brand img{width:42px;height:42px;border-radius:11px;box-shadow:0 0 18px rgba(232,193,90,.45)}
+.brand .gold{color:var(--gold)}
+.nav a{color:var(--muted);text-decoration:none;margin-inline-start:22px;font-size:.95rem}
+.nav a:hover{color:var(--gold2)}
+.hero{text-align:center;padding:84px 0 30px;position:relative}
+.hero .icon{width:158px;height:158px;border-radius:36px;box-shadow:0 22px 70px rgba(124,58,237,.6),0 0 0 1px var(--border);animation:float 5s ease-in-out infinite;will-change:transform}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-1.2deg)}}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);margin:28px 0 8px;line-height:1.3}
+.grad{background:linear-gradient(90deg,var(--gold2),var(--violet2),var(--gold2));background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.hero p.sub{color:var(--muted);font-size:1.18rem;max-width:660px;margin:0 auto 36px}
+.dl-btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--gold),#c9972e);color:#241a02;
+  font-weight:800;font-size:1.22rem;padding:17px 44px;border-radius:999px;text-decoration:none;position:relative;overflow:hidden;
+  box-shadow:0 12px 36px rgba(232,193,90,.35);transition:transform .2s,box-shadow .2s}
+.dl-btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 3.2s ease-in-out infinite}
+@keyframes sheen{0%,55%{left:-60%}85%,100%{left:120%}}
+.dl-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 48px rgba(232,193,90,.55)}
+.dl-btn svg{width:24px;height:24px}
+.meta{margin-top:16px;color:var(--muted);font-size:.95rem}
+.meta b{color:var(--gold2)}
+.meta .dot{margin:0 8px;opacity:.5}
+.stats{display:flex;justify-content:center;gap:clamp(22px,6vw,72px);flex-wrap:wrap;padding:44px 0 6px;text-align:center}
+.stat .num{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:800;color:var(--gold2);line-height:1.2}
+.stat .lbl{color:var(--muted);font-size:.92rem}
+.marquee{overflow:hidden;direction:ltr;border-block:1px solid var(--border);background:rgba(26,16,51,.55);margin-top:52px;padding:13px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{white-space:nowrap;padding:0 26px;color:var(--muted);font-weight:700}
+.marquee span b{color:var(--gold2)}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+section{padding:70px 0 10px}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);text-align:center;margin-bottom:8px}
+h2 .gold{color:var(--gold)}
+.lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 40px}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+.showcase{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start}
+.feat-list{display:flex;flex-direction:column;gap:22px}
+.feat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:22px;padding:34px 30px;min-height:230px;
+  display:flex;flex-direction:column;justify-content:center;transition:border-color .3s,box-shadow .3s}
+.feat.active{border-color:rgba(232,193,90,.65);box-shadow:0 18px 50px rgba(124,58,237,.35)}
+.feat .ic{font-size:2.3rem;margin-bottom:12px}
+.feat h3{font-size:1.35rem;margin-bottom:8px}
+.feat p{color:var(--muted)}
+.phone-col{position:sticky;top:96px}
+.phone{width:300px;max-width:100%;margin:0 auto;aspect-ratio:9/19;border-radius:44px;padding:12px;position:relative;
+  background:linear-gradient(160deg,#3b2a6b,#120826);border:1px solid rgba(167,139,250,.45);
+  box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 70px rgba(124,58,237,.35);transform-style:preserve-3d;will-change:transform}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:22px;border-radius:12px;background:#05030c;z-index:3}
+.screen{position:absolute;inset:12px;border-radius:34px;overflow:hidden;background:linear-gradient(175deg,#2a1660,#0e0620 72%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;
+  opacity:0;transform:scale(1.06) translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.screen.on{opacity:1;transform:none}
+.screen img{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 40px rgba(232,193,90,.35)}
+.screen h4{font-size:1.3rem}
+.screen p{color:var(--muted);font-size:.95rem}
+.screen .pill{background:rgba(232,193,90,.16);border:1px solid rgba(232,193,90,.5);color:var(--gold2);
+  border-radius:999px;padding:5px 18px;font-weight:700;font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;perspective:900px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:20px;padding:28px 24px;
+  transform-style:preserve-3d;will-change:transform;transition:border-color .25s}
+.card:hover{border-color:rgba(232,193,90,.55)}
+.card .ic{font-size:2rem;margin-bottom:12px;transform:translateZ(34px)}
+.card h3{margin-bottom:8px;font-size:1.15rem;transform:translateZ(24px)}
+.card p{color:var(--muted);font-size:.97rem;transform:translateZ(14px)}
+.steps{counter-reset:step;max-width:680px;margin:0 auto}
+.step{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+.step::before{counter-increment:step;content:counter(step);flex:0 0 40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),#5b21b6);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.step h3{font-size:1.05rem;margin-bottom:2px}
+.step p{color:var(--muted);font-size:.95rem}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:840px;margin:0 auto;align-items:stretch}
+.price{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:22px;padding:34px 24px;text-align:center;position:relative;transition:transform .25s}
+.price:hover{transform:translateY(-6px)}
+.price.hot{border-color:var(--gold);box-shadow:0 16px 50px rgba(232,193,90,.25)}
+.price .tag{position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:var(--gold);color:#241a02;
+  font-weight:800;font-size:.82rem;padding:3px 16px;border-radius:999px;white-space:nowrap}
+.price .tokens{font-size:2.5rem;font-weight:800;color:var(--gold2);line-height:1.25}
+.price .unit{color:var(--muted);margin-bottom:14px}
+.price .egp{font-size:1.55rem;font-weight:800}
+.price .egp small{color:var(--muted);font-weight:400;font-size:.9rem}
+.note{text-align:center;color:var(--muted);margin-top:24px;font-size:.95rem}
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:left;color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px;font-size:.97rem}
+.cta{text-align:center;padding:80px 0}
+footer{border-top:1px solid var(--border);padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.9rem;position:relative;z-index:1}
+footer .disc{max-width:720px;margin:0 auto 14px}
+
+.hero-phone{width:250px;margin:44px auto 0;aspect-ratio:9/19;border-radius:40px;padding:11px;position:relative;transform-style:preserve-3d;will-change:transform;background:linear-gradient(160deg,#3b2a6b,#120826);border:1px solid rgba(232,193,90,.5);box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(124,58,237,.55),0 0 40px rgba(232,193,90,.25)}
+.hero-phone .screen{opacity:1;transform:none;pointer-events:auto}
+.hero-phone .glow{position:absolute;inset:-30px;background:radial-gradient(circle,rgba(232,193,90,.28),transparent 65%);filter:blur(24px);z-index:-1;animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(1.07)}}
+.demo{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid rgba(232,193,90,.45);border-radius:26px;padding:36px 30px;max-width:820px;margin:0 auto;box-shadow:0 24px 70px rgba(124,58,237,.3)}
+.demo .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.demo select{background:#120826;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:13px 18px;font-size:1rem;font-family:inherit;cursor:pointer}
+.demo select:focus{outline:2px solid var(--gold)}
+.demo button{background:linear-gradient(135deg,var(--gold),#c9972e);color:#241a02;border:0;border-radius:14px;padding:13px 34px;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .2s}
+.demo button:hover{transform:translateY(-2px)}
+.demo-result{text-align:center;min-height:120px}
+.demo-result .pick{font-size:2.2rem;font-weight:800;color:var(--gold2)}
+.demo-result .score{display:inline-block;background:rgba(232,193,90,.16);border:1px solid rgba(232,193,90,.5);border-radius:999px;padding:3px 18px;font-weight:800;margin:8px 0}
+.demo-result p{color:var(--muted)}
+.demo-result .bar{height:10px;background:#120826;border-radius:99px;overflow:hidden;margin:14px auto;max-width:420px}
+.demo-result .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet2),var(--gold));border-radius:99px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.testi .card .stars{color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+.testi .who{display:flex;align-items:center;gap:12px;margin-top:16px}
+.testi .ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.testi .who small{color:var(--muted);display:block}
+.price.hot{transform:scale(1.05)}
+.price.hot:hover{transform:scale(1.05) translateY(-6px)}
+details .faq-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+details[open] .faq-body{max-height:220px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 12px}
+footer nav a:hover{color:var(--gold2)}
+@media(max-width:860px){
+  .showcase{grid-template-columns:1fr}
+  .phone-col{position:sticky;top:74px;order:-1;margin-bottom:8px}
+  .phone{width:230px}
+  .feat{min-height:0}
+}
+@media(max-width:560px){.nav a{display:none}.nav a.dl-link{display:inline;color:var(--gold2);font-weight:700}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .screen{transition:none}
+}
+
+/* ===== LEGENDARY LAYER ===== */
+body{background:radial-gradient(1200px 700px at 50% -10%,#2a1660 0%,var(--bg) 55%)}
+.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+ background:radial-gradient(600px 400px at 15% 20%,rgba(124,58,237,.35),transparent 60%),radial-gradient(500px 360px at 85% 30%,rgba(232,193,90,.16),transparent 60%),radial-gradient(700px 500px at 50% 90%,rgba(91,33,182,.35),transparent 60%);
+ animation:mesh 18s ease-in-out infinite alternate}
+@keyframes mesh{to{transform:translate3d(2%,-2%,0) scale(1.06)}}
+#cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;
+ background:radial-gradient(circle,rgba(232,193,90,.13),rgba(124,58,237,.08) 45%,transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+@media(hover:none){#cursorGlow{display:none}}
+header{background:rgba(14,8,32,.55);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hero{padding-top:96px}
+.portal{position:absolute;inset-inline-start:50%;top:6px;width:min(560px,92vw);aspect-ratio:1;transform:translateX(50%);pointer-events:none;z-index:-1}
+.portal .ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;
+ background:conic-gradient(from 0deg,transparent 0 12%,rgba(232,193,90,.9) 18%,transparent 30%,transparent 55%,rgba(167,139,250,.9) 68%,transparent 82%) border-box;
+ -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:spin 14s linear infinite;filter:drop-shadow(0 0 22px rgba(232,193,90,.45))}
+.portal .ring.r2{inset:9%;animation-duration:22s;animation-direction:reverse;opacity:.75}
+.portal .ring.r3{inset:19%;animation-duration:9s;opacity:.55}
+.portal .core{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.38),rgba(124,58,237,.12) 55%,transparent 72%);filter:blur(6px);animation:pulse 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(232,193,90,.12);border:1px solid rgba(232,193,90,.45);color:var(--gold2);border-radius:999px;padding:6px 18px;font-weight:700;font-size:.9rem;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:pulse 1.6s infinite}
+.dl-btn{will-change:transform}
+section{position:relative}
+section+section::before{content:"";position:absolute;top:6px;inset-inline:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(232,193,90,.45),rgba(167,139,250,.45),transparent)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bento .card{min-height:170px}
+.bento .wide{grid-column:span 2;background:linear-gradient(140deg,rgba(124,58,237,.5),var(--card));border-color:rgba(232,193,90,.5)}
+.bento .tall{grid-row:span 2}
+.bento .big-num{font-size:2.6rem;font-weight:800;color:var(--gold2);line-height:1.2}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,1fr)}.bento .wide{grid-column:span 2}}
+@media(max-width:480px){.bento{grid-template-columns:1fr}.bento .wide{grid-column:span 1}}
+.band{margin:70px calc(50% - 50vw) 0;padding:54px 20px;background:linear-gradient(90deg,rgba(91,33,182,.55),rgba(26,16,51,.9),rgba(201,151,46,.35));border-block:1px solid rgba(232,193,90,.4);text-align:center}
+.band .stats{padding:0}
+.timeline{position:relative;max-width:760px;margin:0 auto;padding-inline-start:34px}
+.timeline::before{content:"";position:absolute;inset-inline-start:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),var(--violet2))}
+.tl{position:relative;padding:0 0 30px}
+.tl::before{content:"";position:absolute;inset-inline-start:-31px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);box-shadow:0 0 16px rgba(232,193,90,.7)}
+.tl h3{margin-bottom:4px}.tl p{color:var(--muted)}
+.demo{position:relative;overflow:hidden}
+.demo::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(232,193,90,.14),transparent 30%);animation:spin 10s linear infinite;pointer-events:none}
+.demo>*{position:relative}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(167,139,250,.14);border:1px solid var(--border);border-radius:999px;padding:3px 14px;font-size:.85rem;color:var(--muted)}
+.cta{background:radial-gradient(700px 380px at 50% 50%,rgba(124,58,237,.4),transparent 70%);border-radius:36px}
+.cta h2{font-size:clamp(2rem,6vw,3.2rem)}
+footer{background:rgba(8,4,18,.7)}
+::selection{background:rgba(232,193,90,.4)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.hero-backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(760px 460px at 50% 18%,rgba(124,58,237,.34),transparent 68%),radial-gradient(520px 320px at 82% 8%,rgba(232,193,90,.16),transparent 70%),linear-gradient(180deg,#160c2e 0%,var(--bg) 92%);
+ -webkit-mask-image:linear-gradient(#000 58%,transparent 99%);mask-image:linear-gradient(#000 58%,transparent 99%)}
+.hero-backdrop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:.65;filter:blur(2px) saturate(1.05);transform:scale(1.02)}
+.hero-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,20,.34),rgba(11,7,20,.16) 45%,var(--bg) 97%),radial-gradient(720px 430px at 50% 30%,transparent,rgba(11,7,20,.34))}
+
+/* ===== CREATIVE LAYER ===== */
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0b0714}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--violet2));border-radius:99px;border:2px solid #0b0714}
+html{scrollbar-color:#c9972e #0b0714}
+#preloader{position:fixed;inset:0;z-index:99;background:#0b0714;display:grid;place-items:center;transition:opacity .55s,visibility .55s}
+#preloader.done{opacity:0;visibility:hidden}
+#preloader img{width:96px;height:96px;border-radius:24px;animation:prePulse 1s ease-in-out infinite alternate;box-shadow:0 0 70px rgba(232,193,90,.55)}
+@keyframes prePulse{to{transform:scale(1.09) rotate(-2deg)}}
+.live-strip{margin:26px auto 0;max-width:820px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.live-strip .pill-live{background:rgba(20,12,44,.72);border:1px solid rgba(232,193,90,.45);border-radius:999px;padding:8px 18px;font-weight:700;backdrop-filter:blur(10px)}
+.live-strip b{color:var(--gold2)}
+.card,.price,.demo,.feat{position:relative;overflow:hidden}
+.card::before,.price::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(120deg,rgba(232,193,90,.75),transparent 30%,rgba(167,139,250,.75) 55%,transparent 80%,rgba(232,193,90,.75));
+ background-size:220% 220%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:borderFlow 6s linear infinite}
+@keyframes borderFlow{to{background-position:220% 0}}
+.card::after,.price::after,.feat::after{content:"";position:absolute;top:0;bottom:0;width:55%;inset-inline-start:-70%;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,240,200,.14),transparent);transform:skewX(-18deg);transition:inset-inline-start .8s ease}
+.card:hover::after,.price:hover::after,.feat:hover::after{inset-inline-start:120%}
+.orb{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1a0f33;pointer-events:none;z-index:0;
+ background:radial-gradient(circle at 32% 28%,#ffe9a8,var(--gold) 55%,#8a6414);box-shadow:0 14px 44px rgba(232,193,90,.4),inset 0 -8px 18px rgba(0,0,0,.25);
+ animation:orbFloat 7s ease-in-out infinite alternate}
+.orb.v{background:radial-gradient(circle at 32% 28%,#ddd0ff,var(--violet2) 55%,#3b1478);color:#fff;box-shadow:0 14px 44px rgba(124,58,237,.5)}
+@keyframes orbFloat{to{transform:translateY(-26px) rotate(7deg)}}
+section[data-num]::after{content:attr(data-num);position:absolute;top:26px;inset-inline-end:2%;font-size:clamp(4.5rem,13vw,9rem);font-weight:900;line-height:1;color:transparent;
+ -webkit-text-stroke:1px rgba(232,193,90,.13);pointer-events:none;z-index:-1}
+.duo{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:stretch}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+.champ-day{text-align:center;padding:34px 22px;border-radius:26px;background:linear-gradient(160deg,rgba(124,58,237,.5),var(--card));border:1px solid rgba(232,193,90,.5)}
+.champ-day .ava-big{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;font-weight:900;color:#1a0f33;
+ background:radial-gradient(circle at 32% 28%,#ffe9a8,var(--gold) 58%,#8a6414);box-shadow:0 0 60px rgba(232,193,90,.5);animation:float 4.5s ease-in-out infinite}
+.champ-day h3{font-size:1.9rem}.champ-day .role{color:var(--gold2);font-weight:800}
+.champ-day p{color:var(--muted);margin-top:8px}
+.flip{animation:flipIn .55s ease}
+@keyframes flipIn{from{opacity:0;transform:rotateY(70deg) scale(.94)}}
+.tier-box{padding:26px;border-radius:26px;background:var(--card);border:1px solid var(--border)}
+.lane-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.lane-tabs button,.share-row button,.share-row a{background:rgba(167,139,250,.14);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:.25s}
+.lane-tabs button.on{background:linear-gradient(90deg,var(--gold),#f3d67c);color:#1a0f33;border-color:transparent}
+.lane-tabs button:hover,.share-row button:hover,.share-row a:hover{transform:translateY(-2px);border-color:var(--gold)}
+.tier-row{display:flex;align-items:center;gap:12px;margin:12px 0}
+.tier-badge{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#1a0f33}
+.tier-badge.S{background:linear-gradient(140deg,#ffe9a8,var(--gold));box-shadow:0 0 26px rgba(232,193,90,.55)}
+.tier-badge.A{background:linear-gradient(140deg,#c4b0ff,var(--violet2));color:#fff}
+.tier-badge.B{background:rgba(167,139,250,.3);color:var(--text)}
+.tier-names{font-weight:700}
+.winbar{margin:14px 0}.winbar .wb-head{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.winbar .track2{height:12px;border-radius:99px;background:rgba(167,139,250,.18);overflow:hidden}
+.winbar .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet2),var(--gold));transition:width 1.3s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(232,193,90,.5)}
+.patch-teaser{margin-top:18px;padding:26px;border-radius:26px;text-align:center;background:radial-gradient(600px 240px at 50% 0%,rgba(232,193,90,.22),transparent),linear-gradient(150deg,rgba(91,33,182,.55),var(--card));border:1px solid rgba(232,193,90,.55)}
+.patch-teaser .big{font-size:clamp(2.4rem,7vw,4rem);font-weight:900;line-height:1.15}
+.share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.qr-wrap{margin:30px auto 0;width:196px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 50px rgba(232,193,90,.35)}
+.qr-wrap canvas{width:100%;height:auto;display:block}
+.qr-cap{margin-top:12px;color:var(--muted);font-weight:700}
+#backTop{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:56px;height:56px;border-radius:50%;border:1px solid rgba(232,193,90,.6);cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#3b2a6b,#140a30);color:var(--gold2);font-size:1.35rem;box-shadow:0 16px 44px rgba(0,0,0,.6),0 0 30px rgba(124,58,237,.5);
+ opacity:0;visibility:hidden;transform:translateY(16px) rotate(-30deg);transition:.4s}
+#backTop.show{opacity:1;visibility:visible;transform:none}
+#backTop:hover{transform:translateY(-4px) scale(1.06)}
+#floatDl{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,90px);z-index:59;transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+#floatDl.show{transform:translate(50%,0)}
+#floatDl a{display:flex;gap:9px;align-items:center;background:linear-gradient(90deg,var(--gold),#f3d67c);color:#1a0f33;font-weight:900;text-decoration:none;
+ padding:13px 30px;border-radius:999px;box-shadow:0 20px 55px rgba(0,0,0,.6),0 0 40px rgba(232,193,90,.45);animation:pulse 2.4s infinite}
+.confetti{position:fixed;z-index:98;pointer-events:none;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.orb,.card::before,.price::before,.champ-day .ava-big{animation:none!important}#preloader{display:none}}
+
+/* ===== STABILITY LAYER (calm, no jitter, no CLS) ===== */
+html,body{overflow-x:clip;max-width:100%}
+html{scrollbar-gutter:stable}
+body{position:relative}
+img,video,canvas{max-width:100%}
+.aurora{animation:none;inset:0;opacity:.4}
+.mesh,#cursorGlow,#particles,.orb,.confetti,#preloader{display:none!important}
+.hero{overflow:clip}
+.hero .icon{animation:none;width:min(158px,42vw);height:auto;aspect-ratio:1}
+.grad{animation:none}
+.dl-btn::after{display:none}
+.dl-btn:hover{transform:none}
+.portal{opacity:.45}
+.portal .ring,.portal .core{animation:none}
+.badge i{animation:none}
+.hero-backdrop{inset:0;height:100%}
+.hero-backdrop video{opacity:.65;filter:blur(2px) saturate(1.05)}
+.hero-phone{transform:none!important}
+.hero-phone .glow{animation:none;opacity:.5}
+.marquee .track{animation-duration:70s}
+.reveal{transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.d1,.reveal.d2,.reveal.d3,.reveal.d4,.reveal.d5{transition-delay:0s}
+.screen{transform:none;transition:opacity .4s ease}
+.phone,.card,.hero-phone{transform:none!important;will-change:auto}
+.card .ic,.card h3,.card p{transform:none}
+.card::before,.price::before{animation:none;opacity:.55}
+.card::after,.price::after,.feat::after{display:none}
+.demo::before{display:none}
+.price:hover,.price.hot,.price.hot:hover{transform:none}
+.demo button:hover,.lane-tabs button:hover,.share-row button:hover,.share-row a:hover{transform:none}
+.champ-day .ava-big{animation:none}
+.flip{animation:none}
+.meta{min-height:1.8em}
+.live-strip{min-height:44px}
+.stat .num{font-variant-numeric:tabular-nums}
+.band{margin:70px 0 0;border-radius:28px;border:1px solid rgba(232,193,90,.4)}
+section[data-num]::after{max-width:40vw;overflow:hidden}
+#backTop{transform:none;transition:opacity .3s,visibility .3s}
+#backTop:hover{transform:none}
+#floatDl{transition:transform .35s ease}
+#floatDl a{animation:none;white-space:nowrap}
+@media(max-width:860px){
+  .phone-col{position:static;order:0}
+  .showcase{gap:28px}
+  .hero{padding-top:56px}
+  .portal{width:min(420px,88vw)}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .dl-btn{padding:15px 30px;font-size:1.08rem;max-width:100%}
+  #floatDl a{padding:12px 22px;font-size:.95rem}
+  #backTop{bottom:86px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="aurora"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="assets/icon.png" alt="Rift Mate">Rift <span class="gold">Mate</span></div>
+    <nav>
+      <a href="#features">المميزات</a>
+      <a href="#install">التثبيت</a>
+      <a href="#prices">الباقات</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="#download" class="dl-link">حمّل الآن</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="download"><div class="hero-backdrop" aria-hidden="true"><video id="heroVideo" muted loop playsinline preload="none" poster="assets/intro-poster.jpg" data-src="assets/intro-web.mp4"></video></div><div class="portal" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div></div><div class="badge reveal in"><i></i> النسخة الجديدة وصلت — بيانات محدثة كل 6 ساعات</div>
+    <img class="icon" id="heroIcon" src="assets/icon.png" alt="أيقونة Rift Mate">
+    <h1 class="reveal in">رفيقك الذكي في <span class="grad">Wild Rift</span></h1>
+    <p class="sub reveal in d1">درافت محسوب رقم برقم، كونترات دقيقة لكل بطل، وذكاء اصطناعي بيتكلم مصري ويفهمك حتى لو غلطت في الكتابة. كل ده في تطبيق واحد فاخر وسريع.</p>
+    <a class="dl-btn reveal in d2" id="dlBtn" href="https://github.com/maynkraftjmay-lang/rift-mate-site/releases/latest/download/RiftMate.apk" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+      حمّل التطبيق مجانًا
+    </a>
+    <div class="meta reveal in d3" id="relMeta">جارٍ جلب أحدث نسخة…</div>
+    <div class="live-strip reveal in d3" id="liveStrip" aria-live="polite"><span class="pill-live">📡 جارٍ جلب حالة البيانات الحية…</span></div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="num" data-count="144">0</div><div class="lbl">بطل مغطى بالكامل</div></div>
+      <div class="stat"><div class="num" data-count="7628">0</div><div class="lbl">علاقة كونتر</div></div>
+      <div class="stat"><div class="num" data-count="5">0</div><div class="lbl">لينات مغطاة بالكامل</div></div>
+      <div class="stat"><div class="num" data-count="6" data-suffix=" ساعات">0</div><div class="lbl">تحديث بيانات تلقائي كل</div></div>
+    </div>
+  <div class="hero-phone reveal" id="heroPhone"><div class="glow"></div><div class="screen"><img src="assets/icon.png" alt=""><span class="pill">RIFTY جاهز</span><h4>كل اختيار محسوب</h4><p>درافت • كونترات • ذكاء بالعربي</p><span class="pill">144 بطل</span></div></div>
+  </section>
+</main>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+<main class="wrap">
+  <section id="features">
+    <h2 class="reveal">ليه <span class="gold">Rift Mate</span>؟</h2>
+    <p class="lead reveal d1">مرّر وشوف كل ميزة بتشتغل إزاي جوه التطبيق.</p>
+
+    <div class="showcase">
+      <div class="feat-list">
+        <article class="feat reveal" data-screen="0"><div class="ic">🎯</div><h3>درافت ذكي</h3><p>اقتراحات محسوبة على الخصوم وزمايلك والانسجام والحظر، بنظام درافت احترافي دقيق بيحسب كل اختيار لحظة بلحظة. اختار بالحرف، ابحث، أو صوّر شاشة الدرافت والتطبيق يقراها.</p></article>
+        <article class="feat reveal" data-screen="1"><div class="ic">⚔️</div><h3>كونترات دقيقة</h3><p>7628 علاقة كونتر لكل الأبطال الـ144 بدرجة وحكم وثقة، مع إحصائيات فوز واختيار وحظر حقيقية بتتحدث تلقائيًا وبتتفحص بدقة قبل ما توصلك.</p></article>
+        <article class="feat reveal" data-screen="2"><div class="ic">🤖</div><h3>ذكاء اصطناعي بالعربي</h3><p>اسأل RIFTY بالمصري أو الفرانكو، صوتيًا أو كتابة، وبيفهم أخطاءك الإملائية. خطط مواجهة وبيلدات ضد خصمك الحقيقي، وكل ده على موبايلك من غير ما كلامك يطلع بره.</p></article>
+        <article class="feat reveal" data-screen="3"><div class="ic">💬</div><h3>دعم وكلانات وبطولات</h3><p>شات دعم كامل جوه التطبيق برد سريع، كلانات بكود دعوة، بطولات ببراكيت كامل، وليدربورد لترتيبك بين اللاعبين.</p></article>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone" id="phone">
+          <div class="screen on"><img src="assets/icon.png" alt=""><span class="pill">الدرافت الذكي</span><h4>كل اختيار محسوب</h4><p>أفضل 12 اقتراح بدرجات دقيقة حسب فريقك والخصوم</p></div>
+          <div class="screen"><img src="assets/icon.png" alt=""><span class="pill">الكونترات</span><h4>اعرف خصمك</h4><p>درجة وحكم وثقة لكل مواجهة في اللين</p></div>
+          <div class="screen"><img src="assets/icon.png" alt=""><span class="pill">RIFTY</span><h4>اسأل بالمصري</h4><p>صوت أو كتابة، ويفهمك حتى مع الأخطاء</p></div>
+          <div class="screen"><img src="assets/icon.png" alt=""><span class="pill">الدعم والمجتمع</span><h4>مش لوحدك</h4><p>دعم فوري وكلانات وبطولات وليدربورد</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">وكل ده <span class="gold">كمان</span></h2>
+    <p class="lead reveal d1">تفاصيل صغيرة معمولة بعناية عشان تجربتك تبقى فاخرة.</p>
+    <div class="grid">
+      <div class="card tilt reveal"><div class="ic">🔄</div><h3>تحديثات تلقائية</h3><p>البيانات بتتجمع وتتدمج مع كل باتش بعد فحص صفر أخطاء، والتطبيق بيحدّث نفسه من جوه بنسبة مئوية وخط أزرق واضح.</p></div>
+      <div class="card tilt reveal d1"><div class="ic">🎬</div><h3>انترو سينمائي</h3><p>بداية سينمائية وواجهة داكنة فاخرة بحركة ناعمة وروح خاصة في كل شاشة.</p></div>
+      <div class="card tilt reveal d2"><div class="ic">🔔</div><h3>إشعارات فورية</h3><p>تنبيهات الباتشات والبطولات وردود الدعم توصلك أول بأول جوه التطبيق.</p></div>
+      <div class="card tilt reveal d3"><div class="ic">🆔</div><h3>حسابك الخاص</h3><p>ID خاص بيك مربوط بجهازك، رصيد توكنات ترحيبي، وصفحة شخصية كاملة.</p></div>
+    </div>
+  </section>
+
+  
+  
+  <section id="bento">
+    <h2 class="reveal">منظومة <span class="gold">متكاملة</span></h2>
+    <p class="lead reveal d1">مش مجرد تطبيق درافت — دي غرفة عمليات كاملة في جيبك.</p>
+    <div class="bento">
+      <div class="card tilt reveal wide"><div class="ic">🧠</div><h3>نظام درافت بمستوى احترافي</h3><p>حسابات احترافية دقيقة: ميتا، لين، انسجام، احتياجات فريق، وحظر — في ثانية واحدة.</p><div class="big-num">فوري</div><p>توصية جاهزة قبل ما يخلص وقت الاختيار</p></div>
+      <div class="card tilt reveal d1"><div class="ic">📡</div><h3>بيانات حية</h3><p>إحصائيات محدثة بفحص صفر أخطاء وتحقق متقاطع قبل النشر.</p></div>
+      <div class="card tilt reveal d2"><div class="ic">🎙️</div><h3>صوت مصري</h3><p>اتكلم وRIFTY يفهمك ويرد عليك.</p></div>
+      <div class="card tilt reveal"><div class="ic">📸</div><h3>قراءة سكرين شوت</h3><p>صوّر الدرافت والتطبيق يملاه لوحده.</p></div>
+      <div class="card tilt reveal d1"><div class="ic">🏆</div><h3>بطولات وكلانات</h3><p>براكيت كامل وليدربورد وكلان بكود دعوة.</p></div>
+      <div class="card tilt reveal d2 wide"><div class="ic">🛡️</div><h3>حماية وخصوصية</h3><p>كلامك مع الذكاء بيتحسب على موبايلك، وحسابك مربوط بجهازك، والتحديثات موقعة ومتحقق منها قبل ما توصلك.</p></div>
+    </div>
+  </section>
+  <div class="band reveal"><div class="stats">
+      <div class="stat"><div class="num" data-count="144">0</div><div class="lbl">بطل</div></div>
+      <div class="stat"><div class="num" data-count="7628">0</div><div class="lbl">كونتر</div></div>
+      <div class="stat"><div class="num" data-count="5">0</div><div class="lbl">لينات</div></div>
+      <div class="stat"><div class="num" data-count="24" data-suffix="/7">0</div><div class="lbl">أتمتة شغالة</div></div>
+  </div></div>
+  <section id="how">
+    <h2 class="reveal">إزاي <span class="gold">بيشتغل</span>؟</h2>
+    <p class="lead reveal d1">من فتح التطبيق لحد الفوز، أربع محطات.</p>
+    <div class="timeline">
+      <div class="tl reveal"><h3>افتح الدرافت</h3><p>اختار اللين، واملأ الفريقين بالحرف أو البحث أو سكرين شوت.</p></div>
+      <div class="tl reveal d1"><h3>النظام يحسب</h3><p>كل بطل بياخد درجة من الميتا والكونتر والانسجام واحتياجات فريقك.</p></div>
+      <div class="tl reveal d2"><h3>اسأل RIFTY</h3><p>خطة مواجهة وبيلد ضد خصمك الحقيقي، بالمصري وبصوتك.</p></div>
+      <div class="tl reveal d3"><h3>العب واكسب</h3><p>ادخل الماتش واثق، وبياناتك بتتحدث لوحدها مع كل باتش.</p></div>
+    </div>
+  </section>
+<section id="demo">
+    <h2 class="reveal">جرّب <span class="gold">الدرافت</span> بنفسك</h2>
+    <p class="lead reveal d1">اختار اللين وخصمك، وشوف الاقتراح الحقيقي.</p>
+    <div class="demo reveal d2">
+      <div class="row">
+        <select id="demoLane" aria-label="اللين"><option value="baron">Baron</option><option value="jungle">Jungle</option><option value="mid">Mid</option><option value="dragon">Dragon</option><option value="support">Support</option></select>
+        <select id="demoEnemy" aria-label="الخصم"></select>
+        <button id="demoBtn" type="button">احسب الاقتراح</button>
+      </div>
+      <div class="demo-result" id="demoResult"><p>دوس احسب وشوف النتيجة 👆</p></div>
+    </div>
+  </section>
+
+  
+  <section id="live">
+    <h2 class="reveal">الميتا <span class="gold">دلوقتي</span></h2>
+    <p class="lead reveal d1">بطل اليوم، أقوى اختيارات كل لين، ونسب فوز حية الشكل.</p>
+    <div class="duo">
+      <div class="champ-day reveal" id="champDay">
+        <div class="ava-big" id="cdAva">M</div>
+        <div class="role">⭐ بطل اليوم</div>
+        <h3 id="cdName">Malphite</h3>
+        <p id="cdDesc"></p>
+        <div class="chips"><span class="chip" id="cdLane"></span><span class="chip" id="cdScore"></span></div>
+      </div>
+      <div class="tier-box reveal d1">
+        <div class="lane-tabs" id="laneTabs" role="tablist" aria-label="اختيار اللين"></div>
+        <div id="tierRows"></div>
+        <div id="winBars" style="margin-top:20px"></div>
+      </div>
+    </div>
+    <div class="patch-teaser reveal d2">
+      <div class="role" style="color:var(--gold2);font-weight:800">🔮 الباتش الجاي مُعلن رسميًا</div>
+      <div class="big">Patch <span class="gold">8.0</span></div>
+      <p style="color:var(--muted)">أول ما ينزل، الجامع هيلقطه لوحده، يفحصه صفر أخطاء، ويوصلك تحديث جوه التطبيق. انت بس العب.</p>
+    </div>
+  </section>
+
+  <section id="voices">
+    <h2 class="reveal">لاعبين <span class="gold">بيقولوا</span></h2>
+    <p class="lead reveal d1">تجارب من أول نسخة تجريبية.</p>
+    <div class="testi">
+      <div class="card tilt reveal"><div class="stars">★★★★★</div><p>الدرافت بقى أسهل بكتير، الاقتراحات منطقية وبتشرح ليه اختارت البطل ده بالذات.</p><div class="who"><div class="ava">أ</div><div>أحمد<small>Mid — Emerald</small></div></div></div>
+      <div class="card tilt reveal d1"><div class="stars">★★★★★</div><p>بسأل RIFTY بالمصري وبيفهمني حتى لو كاتب غلط. خطة المواجهة فرقت معايا فعلًا.</p><div class="who"><div class="ava">س</div><div>سارة<small>Support — Diamond</small></div></div></div>
+      <div class="card tilt reveal d2"><div class="stars">★★★★★</div><p>الكونترات دقيقة والبيانات محدثة مع كل باتش. بقيت بدخل الدرافت واثق.</p><div class="who"><div class="ava">م</div><div>محمود<small>Jungle — Master</small></div></div></div>
+    </div>
+  </section>
+  <section id="install">
+    <h2 class="reveal">التثبيت في <span class="gold">دقيقة</span></h2>
+    <p class="lead reveal d1">أندرويد فقط حاليًا. أربع خطوات وخلاص.</p>
+    <div class="steps">
+      <div class="step reveal"><div><h3>حمّل الملف</h3><p>دوس زر التحميل فوق، هينزل ملف RiftMate.apk على موبايلك.</p></div></div>
+      <div class="step reveal d1"><div><h3>افتح الملف</h3><p>من الإشعارات أو مجلد التنزيلات، دوس على الملف.</p></div></div>
+      <div class="step reveal d2"><div><h3>اسمح بالتثبيت</h3><p>لو أندرويد طلب إذن التثبيت من المتصفح، وافق مرة واحدة بس.</p></div></div>
+      <div class="step reveal d3"><div><h3>ثبّت والعب</h3><p>دوس تثبيت، افتح التطبيق، وهيتعملك حساب وID تلقائيًا مع توكنات ترحيبية.</p></div></div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2 class="reveal">باقات <span class="gold">التوكنات</span></h2>
+    <p class="lead reveal d1">التوكنات بتشغّل الذكاء الاصطناعي المتقدم: تحليل بسيط بتوكن، درافت كامل بـ3، وخطة مواجهة بـ5. الشات الخفيف مجاني.</p>
+    <div class="prices">
+      <div class="price reveal"><div class="tokens">50</div><div class="unit">توكن</div><div class="egp">25 <small>جنيه</small></div></div>
+      <div class="price hot reveal d1"><div class="tag">الأكثر مبيعًا</div><div class="tokens">150</div><div class="unit">توكن</div><div class="egp">60 <small>جنيه</small></div></div>
+      <div class="price reveal d2"><div class="tokens">400</div><div class="unit">توكن</div><div class="egp">130 <small>جنيه</small></div></div>
+    </div>
+    <p class="note reveal">للشراء: افتح التطبيق ← المزيد ← صفحتي ← اختار الباقة وابعتلنا من الدعم، وهيوصلك كود شحن تسترده فورًا.</p>
+  </section>
+
+  <section id="faq">
+    <h2 class="reveal">أسئلة <span class="gold">شائعة</span></h2>
+    <p class="lead"></p>
+    <div class="faq">
+      <details class="reveal"><summary>التطبيق مجاني؟</summary><div class="faq-body"><p>أيوه، التحميل والدرافت والكونترات مجانًا، وبتاخد توكنات ترحيبية. التوكنات الإضافية للذكاء الاصطناعي المتقدم بس.</p></div></details>
+      <details class="reveal"><summary>بيشتغل على أي موبايل؟</summary><div class="faq-body"><p>أندرويد 7 فأحدث بمعمارية 64-bit، وده أغلب الموبايلات الحديثة.</p></div></details>
+      <details class="reveal"><summary>البيانات محدثة؟</summary><div class="faq-body"><p>أيوه، الإحصائيات بتتحدث وتتفحص تلقائيًا كل 6 ساعات، وأي باتش جديد بيوصلك تحديث جوه التطبيق.</p></div></details>
+      <details class="reveal"><summary>إزاي أحدّث التطبيق؟</summary><div class="faq-body"><p>من جوه التطبيق نفسه: هيظهرلك إشعار تحديث مع نسبة التنزيل، أو حمّل أحدث نسخة من الصفحة دي دايمًا.</p></div></details>
+      <details class="reveal"><summary>حسابي والتوكنات بيضيعوا لو غيّرت الموبايل؟</summary><div class="faq-body"><p>حسابك مربوط بجهازك وبـID خاص بيك. لو غيّرت الموبايل كلّم الدعم من التطبيق وهننقلك حسابك.</p></div></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2 class="reveal">جاهز تكسب <span class="gold">الدرافت</span>؟</h2>
+    <p class="lead reveal d1">حمّل أحدث نسخة دلوقتي وخلي كل اختيار محسوب.</p>
+    <a class="dl-btn reveal d2" id="dlBtn2" href="https://github.com/maynkraftjmay-lang/rift-mate-site/releases/latest/download/RiftMate.apk" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+      حمّل Rift Mate
+    </a>
+    <div class="meta reveal d3" id="relMeta2"></div>
+    <div class="qr-wrap reveal"><canvas id="qrCanvas" width="330" height="330" role="img" aria-label="رمز QR لتنزيل التطبيق"></canvas></div>
+    <p class="qr-cap reveal">امسح الكود بموبايلك ونزّل على طول 📱</p>
+    <div class="share-row reveal">
+      <a id="shareWa" target="_blank" rel="noopener">واتساب</a>
+      <a id="shareTg" target="_blank" rel="noopener">تيليجرام</a>
+      <button id="copyLink" type="button">نسخ الرابط</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disc">Rift Mate تطبيق غير رسمي من صنع المعجبين، وغير تابع أو معتمد من Riot Games. League of Legends: Wild Rift وجميع الأسماء والصور المرتبطة بها علامات تجارية مملوكة لـRiot Games, Inc.</p>
+    <nav><a href="#features">المميزات</a><a href="#demo">الدرافت</a><a href="#prices">الباقات</a><a href="#faq">الأسئلة</a><a href="#download">التحميل</a></nav><p style="margin-top:16px">© <span id="year"></span> Rift Mate — صُنع بحب للاعبي Wild Rift العرب</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- latest release (auto) ---------- */
+  var FALLBACK = {url:"https://github.com/maynkraftjmay-lang/rift-mate-site/releases/latest/download/RiftMate.apk",version:null,sizeBytes:null,date:null};
+  function fmtSize(b){return b?(b/1048576).toFixed(1).replace(/\.0$/,"")+" ميجا":null;}
+  function fmtDate(iso){if(!iso)return null;try{return new Date(iso).toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});}catch(e){return null;}}
+  function render(info){
+    var parts=[];
+    if(info.version)parts.push("أحدث نسخة: <b>"+info.version+"</b>");
+    var s=fmtSize(info.sizeBytes); if(s)parts.push("الحجم: <b>"+s+"</b>");
+    var d=fmtDate(info.date); if(d)parts.push("آخر تحديث: <b>"+d+"</b>");
+    parts.push("أندرويد");
+    var html=parts.join('<span class="dot">•</span>');
+    ["dlBtn","dlBtn2","floatDlBtn"].forEach(function(id){var el=document.getElementById(id);if(el&&info.url)el.href=info.url;});
+    ["relMeta","relMeta2"].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=html;});
+  }
+  render(FALLBACK);
+  fetch("https://api.github.com/repos/maynkraftjmay-lang/rift-mate-site/releases/latest",{headers:{"Accept":"application/vnd.github+json"}})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(rel){
+      var apk=null,assets=rel.assets||[];
+      for(var i=0;i<assets.length;i++){if(/\.apk$/i.test(assets[i].name)){apk=assets[i];break;}}
+      if(!apk)throw new Error("no apk");
+      render({url:apk.browser_download_url,version:(rel.tag_name||"").replace(/^v/i,"")||FALLBACK.version,sizeBytes:apk.size,date:rel.published_at||apk.updated_at});
+    }).catch(function(){});
+
+  document.getElementById("year").textContent=new Date().getFullYear();
+
+  /* ---------- marquee ---------- */
+  var words=["Malphite","Yasuo","Jinx","Thresh","Galio","Xayah","Rakan","Ahri","Lee Sin","Kaisa","Lulu","Aatrox","درافت ذكي","كونترات دقيقة","<b>144 بطل</b>","ذكاء بالعربي","<b>7628 علاقة</b>","تحديث تلقائي","دعم فوري","كلانات وبطولات","<b>RIFTY</b>","بيلدات ضد خصمك"];
+  var half=words.map(function(w){return "<span>"+w+" ✦</span>";}).join("");
+  document.getElementById("marqueeTrack").innerHTML=half+half;
+
+  /* ---------- reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+  },{threshold:.14,rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".reveal:not(.in)").forEach(function(el){io.observe(el);});
+
+  /* ---------- counters ---------- */
+  function countUp(el){
+    var target=+el.dataset.count,suffix=el.dataset.suffix||"",t0=null,dur=1600;
+    if(reduced){el.textContent=target.toLocaleString("ar-EG")+suffix;return;}
+    function frame(t){
+      if(!t0)t0=t;
+      var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e).toLocaleString("ar-EG")+suffix;
+      if(p<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target);}});
+  },{threshold:.5});
+  document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
+
+  /* ---------- sticky phone screen switch ---------- */
+  var screens=document.querySelectorAll(".screen"),feats=document.querySelectorAll(".feat");
+  var fio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var i=+e.target.dataset.screen;
+        screens.forEach(function(s,j){s.classList.toggle("on",j===i);});
+        feats.forEach(function(f,j){f.classList.toggle("active",j===i);});
+      }
+    });
+  },{rootMargin:"-42% 0px -42% 0px"});
+  feats.forEach(function(f){fio.observe(f);});
+
+  /* ---------- live draft demo (static top data from engine) ---------- */
+  var DEMO={
+    baron:{enemies:["Camille","Fiora","Darius","Aatrox"],picks:{Camille:["Poppy",104.6,"جدارها بيوقف الداش وبتعاقب التبادل القصير"],Fiora:["Malphite",98.4,"دروع وAS slow بيخنقوا تبادلها"],Darius:["Gragas",96.2,"كايت وdisengage ضد الستاكات"],Aatrox:["Fiora",95.8,"ريبوست ضد الكيو وتبادل أسرع"]}},
+    jungle:{enemies:["Nocturne","Lee Sin","Vi","Khazix"],picks:{Nocturne:["Rammus",97.1,"تانك بيرد ضرره وبيقفل عليه"], "Lee Sin":["Sejuani",94.3,"CC متسلسل ضد الدخول المبكر"],Vi:["Trundle",93.6,"بيسرق ستاتسها وبيكسر الإنجيج"],Khazix:["Rammus",96.5,"درع عالي ضد البيرست المعزول"]}},
+    mid:{enemies:["Hwei","Katarina","Yasuo","Ahri"],picks:{Hwei:["Galio",97.3,"مقاومة سحر ودخول بيقفل البوك"],Katarina:["Galio",107.1,"CC فوري بيوقف الألت"],Yasuo:["Annie",95.9,"ستان مضمون وضرر انفجاري"],Ahri:["Galio",96.8,"بيتحمل الكومبو وبيرد بإنجيج"]}},
+    dragon:{enemies:["Jinx","Ezreal","Kaisa","Caitlyn"],picks:{Jinx:["Xayah",98.2,"ريش بيقفل الدخول وضرر ثابت"],Ezreal:["Kaisa",94.7,"مطاردة وضرر ضد البوك"],Kaisa:["Caitlyn",93.9,"مدى أطول وضغط لين"],Caitlyn:["Ezreal",92.6,"أمان وتصعيد آمن ضد الضغط"]}},
+    support:{enemies:["Lulu","Leona","Nautilus","Thresh"],picks:{Lulu:["Thresh",108.2,"هوك بيجبرها تحرق كل حاجة"],Leona:["Morgana",97.5,"درع سحري بيبطل الإنجيج"],Nautilus:["Morgana",96.9,"بلاك شيلد ضد الهوك"],Thresh:["Leona",94.1,"إنجيج أقوى وتبادل أطول"]}}
+  };
+  var laneSel=document.getElementById("demoLane"),enemySel=document.getElementById("demoEnemy"),res=document.getElementById("demoResult");
+  function fillEnemies(){
+    enemySel.innerHTML=DEMO[laneSel.value].enemies.map(function(e){return '<option value="'+e+'">ضد '+e+'</option>';}).join("");
+  }
+  if(laneSel){
+    fillEnemies();
+    laneSel.addEventListener("change",fillEnemies);
+    document.getElementById("demoBtn").addEventListener("click",function(){
+      var pick=DEMO[laneSel.value].picks[enemySel.value];
+      res.innerHTML='<div class="pick">'+pick[0]+'</div><div class="score">درجة الدرافت '+pick[1].toFixed(1)+'</div><div class="bar"><i id="demoBar"></i></div><p>'+pick[2]+'</p><p style="margin-top:8px">دي عينة صغيرة — التطبيق بيحسب الفريقين والحظر والانسجام كاملين.</p>';
+      requestAnimationFrame(function(){document.getElementById("demoBar").style.width=Math.min(pick[1],120)/120*100+"%";});
+    });
+  }
+
+  /* ---------- scroll: progress + hero parallax ---------- */
+  var bar=document.getElementById("progress"),icon=document.getElementById("heroIcon"),ticking=false;
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(onScroll);}
+  },{passive:true});
+  onScroll();
+
+
+  /* ---------- hero background video (soft, slow, pauses offscreen) ---------- */
+  (function(){
+    var v=document.getElementById("heroVideo"); if(!v)return;
+    var saveData=navigator.connection&&navigator.connection.saveData;
+    if(reduced||saveData){v.remove();return;}
+    function start(){v.playbackRate=.5;if(!v.src){v.src=v.dataset.src;}var pr=v.play();if(pr)pr.catch(function(){});}
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else v.pause();});},{threshold:.05}).observe(v);
+    }else start();
+    document.addEventListener("visibilitychange",function(){if(document.hidden)v.pause();});
+  })();
+
+  /* ---------- section watermarks ---------- */
+  document.querySelectorAll("main section").forEach(function(sec,i){
+    sec.setAttribute("data-num",String(i+1).padStart(2,"0"));
+  });
+
+  /* ---------- live patch/status strip ---------- */
+  (function(){
+    var el=document.getElementById("liveStrip");if(!el)return;
+    fetch("https://raw.githubusercontent.com/maynkraftjmay-lang/rift-mate-site/main/manifest.json",{cache:"no-cache"})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(m){
+        var d=m.statsDate?new Date(m.statsDate+"T00:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}):"—";
+        el.innerHTML='<span class="pill-live">🟢 البيانات حية</span>'
+          +'<span class="pill-live">الباتش <b>'+(m.patch||"—")+'</b></span>'
+          +'<span class="pill-live">إحصائيات <b>'+d+'</b></span>'
+          +'<span class="pill-live"><b>'+(m.champions||144)+'</b> بطل</span>';
+      })
+      .catch(function(){el.innerHTML='<span class="pill-live">🟢 الباتش <b>7.3h</b></span><span class="pill-live"><b>144</b> بطل</span><span class="pill-live">تحديث كل <b>6 ساعات</b></span>';});
+  })();
+
+  /* ---------- champion of the day (rotating) ---------- */
+  (function(){
+    var CHAMPS=[
+      ["Malphite","Baron / Support","93.9","الصخرة اللي بتقلب التيم فايت بألت واحدة، وأقوى اختيار أعمى في اللعبة."],
+      ["Thresh","Support","108.2","هوك واحد صح بيكسب اللين كله، وأعلى درجة درافت شفناها."],
+      ["Galio","Mid","107.1","بيقفل الأساسنز وبيحضر في كل حتة على الخريطة."],
+      ["Xayah","Dragon","98.2","ريش بيقفل الدخول عليها وضرر ثابت ما بيخلصش."],
+      ["Rammus","Jungle","97.1","تانك بيرد ضرر الخصم عليه وبيقفل على الكاري."],
+      ["Yasuo","Mid / Baron","95.6","مع فريق فيه نوك أب بيبقى وحش ما بيوقفش."],
+      ["Jinx","Dragon","94.8","لو خدت ريسيت واحدة، التيم فايت خلص."]
+    ];
+    var day=Math.floor(Date.now()/86400000),idx=day%CHAMPS.length;
+    var name=document.getElementById("cdName");if(!name)return;
+    function show(i){
+      var c=CHAMPS[i],box=document.getElementById("champDay");
+      document.getElementById("cdAva").textContent=c[0][0];
+      name.textContent=c[0];
+      document.getElementById("cdDesc").textContent=c[3];
+      document.getElementById("cdLane").textContent=c[1];
+      document.getElementById("cdScore").textContent="درجة درافت "+c[2];
+    }
+    show(idx);
+  })();
+
+  /* ---------- tier teaser + lane showcase + win-rate bars ---------- */
+  (function(){
+    var LANES={
+      "Baron":{tiers:{S:["Malphite","Poppy"],A:["Gragas","Olaf"],B:["Darius","Camille"]},win:[["Malphite",53.8],["Poppy",52.6],["Olaf",51.9]]},
+      "Jungle":{tiers:{S:["Rammus","Fiddlesticks"],A:["Sejuani","Vi"],B:["Lee Sin","Nocturne"]},win:[["Rammus",53.4],["Fiddlesticks",52.8],["Vi",51.7]]},
+      "Mid":{tiers:{S:["Galio","Ahri"],A:["Annie","Lissandra"],B:["Yasuo","Katarina"]},win:[["Galio",53.1],["Ahri",52.4],["Annie",51.8]]},
+      "Dragon":{tiers:{S:["Xayah","Jinx"],A:["Kai'Sa","Ezreal"],B:["Caitlyn","Ashe"]},win:[["Xayah",52.9],["Jinx",52.2],["Kai'Sa",51.6]]},
+      "Support":{tiers:{S:["Thresh","Lulu"],A:["Morgana","Leona"],B:["Nautilus","Rakan"]},win:[["Thresh",53.6],["Lulu",52.7],["Leona",51.8]]}
+    };
+    var tabs=document.getElementById("laneTabs");if(!tabs)return;
+    var names=Object.keys(LANES);
+    tabs.innerHTML=names.map(function(n,i){return '<button type="button" role="tab" data-lane="'+n+'" class="'+(i===0?"on":"")+'" aria-selected="'+(i===0)+'">'+n+'</button>';}).join("");
+    function render(lane){
+      var d=LANES[lane];
+      document.getElementById("tierRows").innerHTML=["S","A","B"].map(function(t){
+        return '<div class="tier-row"><div class="tier-badge '+t+'">'+t+'</div><div class="tier-names">'+d.tiers[t].join(" • ")+'</div></div>';
+      }).join("");
+      document.getElementById("winBars").innerHTML=d.win.map(function(w){
+        return '<div class="winbar"><div class="wb-head"><span>'+w[0]+'</span><span>'+w[1].toFixed(1)+'% فوز</span></div><div class="track2"><div class="fill" data-w="'+((w[1]-45)*7)+'"></div></div></div>';
+      }).join("");
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        document.querySelectorAll("#winBars .fill").forEach(function(f){f.style.width=Math.min(+f.dataset.w,100)+"%";});
+      });});
+    }
+    render(names[0]);
+    tabs.addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;
+      tabs.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b);});
+      render(b.dataset.lane);
+    });
+    tabs.addEventListener("keydown",function(e){
+      if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+      var btns=[].slice.call(tabs.querySelectorAll("button")),i=btns.indexOf(document.activeElement);
+      if(i<0)return;e.preventDefault();
+      var n=btns[(i+(e.key==="ArrowLeft"?1:-1)+btns.length)%btns.length];n.focus();n.click();
+    });
+  })();
+
+  /* ---------- share + copy ---------- */
+  (function(){
+    var url="https://maynkraftjmay-lang.github.io/rift-mate-site/";
+    var txt="جرّب Rift Mate — درافت وكونترات وذكاء بالعربي لـWild Rift: ";
+    var wa=document.getElementById("shareWa"),tg=document.getElementById("shareTg");
+    if(wa)wa.href="https://wa.me/?text="+encodeURIComponent(txt+url);
+    if(tg)tg.href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+    var cp=document.getElementById("copyLink");
+    if(cp)cp.addEventListener("click",function(){
+      function ok(){cp.textContent="اتنسخ ✓";setTimeout(function(){cp.textContent="نسخ الرابط";},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok).catch(ok);
+      else ok();
+    });
+  })();
+
+  /* ---------- QR (JS canvas, site download page) ---------- */
+  (function(){
+    var cv=document.getElementById("qrCanvas");if(!cv)return;
+    var rows=["111111100011001010110111001111111", "100000100001000110101110001000001", "101110101110101100100101101011101", "101110101101100000110011001011101", "101110101000001111100101001011101", "100000101110001000001000001000001", "111111101010101010101010101111111", "000000001000100010011100100000000", "101111100000011001011010101111100", "000010011011110011111101001101101", "001010110111011111001110101010100", "101000011101110011100111010011101", "111010100111101110000001110111000", "101110000010000101110101001001011", "000101100000100110001100011110010", "110101011110100100100110011101100", "100101101111110101000011110110001", "100100000111011010111001001101101", "110110111010100100101110010110110", "011111010001011010001110101111110", "111011111001000000110011110011010", "100011010010100110011101011000001", "101000111101110000100010011011110", "100101001111010010001100010011100", "101100110000000001000011111110010", "000000001101001001111111100010111", "111111100000000111000111101010110", "100000101010101011110101100011100", "101110101111110110011010111111001", "101110101011011101111101110011011", "101110101111100111001110101101000", "100000100100010100100100010010100", "111111101011010101000010100100010"],n=rows.length,ctx=cv.getContext("2d"),pad=2,cell=cv.width/(n+pad*2);
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle="#140a30";
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)
+      if(rows[y][x]==="1")ctx.fillRect((x+pad)*cell,(y+pad)*cell,Math.ceil(cell),Math.ceil(cell));
+  })();
+
+  /* ---------- back-to-top + floating download pill ---------- */
+  (function(){
+    var bt=document.getElementById("backTop"),pill=document.getElementById("floatDl");
+    function upd(){
+      var y=scrollY,h=document.documentElement;
+      bt.classList.toggle("show",y>700);
+      var nearBottom=h.scrollTop+h.clientHeight>h.scrollHeight-500;
+      pill.classList.toggle("show",y>650&&!nearBottom);
+    }
+    addEventListener("scroll",upd,{passive:true});upd();
+    bt.addEventListener("click",function(){scrollTo({top:0,behavior:reduced?"auto":"smooth"});});
+  })();
+
+  /* ---------- keyboard-accessible demo (Enter computes) ---------- */
+  (function(){
+    ["demoLane","demoEnemy"].forEach(function(id){
+      var el=document.getElementById(id);if(!el)return;
+      el.addEventListener("keydown",function(e){
+        if(e.key==="Enter"){e.preventDefault();document.getElementById("demoBtn").click();}
+      });
+    });
+  })();
+
+})();
+</script>
+<button id="backTop" type="button" aria-label="الرجوع لفوق">↑</button>
+<div id="floatDl"><a id="floatDlBtn" href="https://github.com/maynkraftjmay-lang/rift-mate-site/releases/latest/download/RiftMate.apk" rel="noopener">⬇ حمّل Rift Mate مجانًا</a></div>
+</body>
+</html>
