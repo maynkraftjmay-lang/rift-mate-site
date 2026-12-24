@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rift Mate — رفيقك في Wild Rift</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; upgrade-insecure-requests">
+<!-- CSP script-src is hash-pinned: after ANY inline script edit, recompute sha256 base64 of each script block or the page scripts will be blocked. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tjNSnXU/qgSwqzqpNjrCpz0aFCR4BClaviXOUlmMdLg=' 'sha256-vdl5DsopjJUltQQUYJG8f19lZjhKtl88C0AhTwL2nwY='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; upgrade-insecure-requests">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="description" content="حمّل Rift Mate: درافت ذكي، مجتمع اللاعبين، جروبات فرق، وريفتي مساعدك الذكي داخل Wild Rift.">
 <style>
@@ -249,8 +250,8 @@ section,.hero,footer{position:relative;z-index:1}
 <a class="logo" href="#"><span class="gem"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span> Rift Mate</a>
 <nav><a href="#features">المميزات</a><a href="#screens">من داخل التطبيق</a><a href="#download">التنزيل</a><a href="#faq">الأسئلة الشائعة</a></nav>
 <div class="mode-toggle" role="group" aria-label="الوضع">
-<button id="btn-light" onclick="setMode('light')"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg> فاتح</button>
-<button id="btn-dark" class="on" onclick="setMode('dark')"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> دارك</button>
+<button id="btn-light" data-mode-btn="light"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg> فاتح</button>
+<button id="btn-dark" class="on" data-mode-btn="dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> دارك</button>
 </div>
 <a class="btn small" href="#download">حمّل الآن</a>
 </div></header>
@@ -326,11 +327,11 @@ section,.hero,footer{position:relative;z-index:1}
 <section style="padding-top:0"><div class="wrap">
 <div class="sec-head"><h2>جرّب الثيمات</h2><p>خمسة ثيمات هادية مستوحاة من أنظمة تصميم عالمية. دوس على أي ثيم وشوف الموقع بيتغير.</p></div>
 <div class="themes">
-<button class="theme-dot on" style="background:linear-gradient(135deg,#8b7cf6,#d4b36a)" onclick="setTheme('neutral',this)">Neutral</button>
-<button class="theme-dot" style="background:linear-gradient(135deg,#7fae7a,#d9c98a)" onclick="setTheme('matcha',this)">Matcha</button>
-<button class="theme-dot" style="background:linear-gradient(135deg,#b06ab3,#5e3a63)" onclick="setTheme('gothic',this)">Gothic</button>
-<button class="theme-dot" style="background:linear-gradient(135deg,#d9a441,#f0d9a8)" onclick="setTheme('butter',this)">Butter</button>
-<button class="theme-dot" style="background:linear-gradient(135deg,#8a97a5,#c2b49a)" onclick="setTheme('stone',this)">Stone</button>
+<button class="theme-dot on" style="background:linear-gradient(135deg,#8b7cf6,#d4b36a)" data-theme-btn="neutral">Neutral</button>
+<button class="theme-dot" style="background:linear-gradient(135deg,#7fae7a,#d9c98a)" data-theme-btn="matcha">Matcha</button>
+<button class="theme-dot" style="background:linear-gradient(135deg,#b06ab3,#5e3a63)" data-theme-btn="gothic">Gothic</button>
+<button class="theme-dot" style="background:linear-gradient(135deg,#d9a441,#f0d9a8)" data-theme-btn="butter">Butter</button>
+<button class="theme-dot" style="background:linear-gradient(135deg,#8a97a5,#c2b49a)" data-theme-btn="stone">Stone</button>
 </div>
 </div></section>
 
@@ -342,7 +343,7 @@ section,.hero,footer{position:relative;z-index:1}
 <div class="hero-cta" style="margin-bottom:0">
 <a class="btn" href="https://rift-mate-backend.riftmate.workers.dev/releases/5.1.35/RiftMate.apk"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg> تنزيل APK — 36.5 MB</a>
 <p style="margin-top:14px;font-size:.82rem;color:var(--muted)">بصمة SHA-256 للملف الرسمي 5.1.35 (للتحقق قبل التثبيت):<br><code dir="ltr" style="word-break:break-all;font-size:.72rem">be9d3e45e16c81638a44fa83519356a6573090a838a8bd22511eab850f6438b3</code></p>
-<a class="btn ghost" href="https://t.me/Mazen_LeviBot" rel="noopener noreferrer" target="_blank" rel="noopener">الدعم على تيليجرام</a>
+<a class="btn ghost" href="https://t.me/Mazen_LeviBot" target="_blank" rel="noopener noreferrer">الدعم على تيليجرام</a>
 </div>
 </div>
 <div class="specs">
@@ -367,7 +368,7 @@ section,.hero,footer{position:relative;z-index:1}
 
 <footer><div class="wrap foot">
 <a class="logo" href="#"><span class="gem"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span> Rift Mate</a>
-<nav><a href="#features">المميزات</a><a href="#download">التنزيل</a><a href="https://t.me/Mazen_LeviBot" rel="noopener noreferrer" target="_blank" rel="noopener">تيليجرام</a></nav>
+<nav><a href="#features">المميزات</a><a href="#download">التنزيل</a><a href="https://t.me/Mazen_LeviBot" target="_blank" rel="noopener noreferrer">تيليجرام</a></nav>
 <span>© 2026 Rift Mate — مشروع مستقل لعشاق Wild Rift</span>
 </div></footer>
 
@@ -375,7 +376,9 @@ section,.hero,footer{position:relative;z-index:1}
 <script>
 function setMode(m){document.documentElement.dataset.mode=m;document.getElementById('btn-light').classList.toggle('on',m==='light');document.getElementById('btn-dark').classList.toggle('on',m==='dark');try{localStorage.setItem('rm-mode',m)}catch(e){}}
 function setTheme(t,el){document.documentElement.dataset.theme=t;document.querySelectorAll('.theme-dot').forEach(function(d){d.classList.remove('on')});if(el)el.classList.add('on');try{localStorage.setItem('rm-theme',t)}catch(e){}}
-try{var m=localStorage.getItem('rm-mode');if(m)setMode(m);var t=localStorage.getItem('rm-theme');if(t)setTheme(t,document.querySelector('.theme-dot[onclick*="'+t+'"]'));}catch(e){}
+document.querySelectorAll('[data-mode-btn]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.modeBtn)})});
+document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){setTheme(b.dataset.themeBtn,b)})});
+try{var m=localStorage.getItem('rm-mode');if(m==='light'||m==='dark')setMode(m);var t=localStorage.getItem('rm-theme');if(t&&/^[a-z]+$/.test(t))setTheme(t,document.querySelector('[data-theme-btn="'+t+'"]'));}catch(e){}
 
 (function(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
