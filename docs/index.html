@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rift Mate — رفيقك في Wild Rift</title>
 <meta name="referrer" content="no-referrer">
-<!-- CSP script-src is hash-pinned: after ANY inline script edit, recompute sha256 base64 of each script block or the page scripts will be blocked. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tjNSnXU/qgSwqzqpNjrCpz0aFCR4BClaviXOUlmMdLg=' 'sha256-vdl5DsopjJUltQQUYJG8f19lZjhKtl88C0AhTwL2nwY='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tjNSnXU/qgSwqzqpNjrCpz0aFCR4BClaviXOUlmMdLg=' 'sha256-vdl5DsopjJUltQQUYJG8f19lZjhKtl88C0AhTwL2nwY=' 'sha256-efEbz/vLAu0COwpQ0BBOa0xJziopMpuzu4wfP2dQIiU='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="description" content="حمّل Rift Mate: درافت ذكي، مجتمع اللاعبين، جروبات فرق، وريفتي مساعدك الذكي داخل Wild Rift.">
 <style>
@@ -232,6 +231,22 @@ section,.hero,footer{position:relative;z-index:1}
 @keyframes marquee{to{transform:translateX(50%)}}
 @media(max-width:760px){.demo-shell{grid-template-columns:1fr;padding:20px}.demo-phone{order:-1;width:min(250px,72vw)}.demo-stats{grid-template-columns:repeat(3,1fr)}.demo-stat{padding:10px 6px}.demo-stat b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.float-chip,.marquee-track{animation:none}.demo-phone,.model-phone{transition:none}}
+
+/* Luxury motion v6 — ideas adapted from Motion, Magic UI, Liquid Glass,
+   NumberFlow, React Bits, Animate UI, Bézier Easing (MIT libraries). */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.4,.64,1);--ease-slide:cubic-bezier(.65,0,.35,1)}
+.btn,.theme-dot,.mode-toggle button,.card,.demo-stat{transition:transform .32s var(--ease-spring),box-shadow .45s var(--ease-out),border-color .3s}
+.btn:active,.theme-dot:active,.mode-toggle button:active{transform:scale(.972)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px) scale(1.015)}.card:hover{transform:translateY(-6px)}}
+.card,.demo-stat,.dl{position:relative;overflow:hidden}
+.card::after,.demo-stat::after,.dl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,rgba(212,179,106,.10) 54%,transparent 72%);transform:translateX(130%);opacity:0}
+.card.lux-in::after,.demo-stat.lux-in::after,.dl.lux-in::after{animation:lux-sheen 1.15s var(--ease-out) .15s both}
+@keyframes lux-sheen{0%{transform:translateX(130%);opacity:0}25%{opacity:1}100%{transform:translateX(-130%);opacity:0}}
+.lux-reveal{opacity:0;transform:translateY(26px) scale(.985)}
+.lux-reveal.lux-in{opacity:1;transform:none;transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--lux-delay,0ms)}
+header{box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 40px rgba(0,0,0,.18)}
+.hero .btn{box-shadow:0 14px 38px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
+@media(prefers-reduced-motion:reduce){.lux-reveal{opacity:1;transform:none}.card::after,.demo-stat::after,.dl::after{display:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -481,5 +496,20 @@ try{var m=localStorage.getItem('rm-mode');if(m==='light'||m==='dark')setMode(m);
   (function sway(t){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;model.style.transform=`rotateY(${cx+Math.sin(t/1800)*2.2}deg) rotateX(${cy+Math.cos(t/2200)*1.4}deg) translateY(${Math.sin(t/1600)*5}px)`;requestAnimationFrame(sway)})(0);}
 })();
 </script>
-</body>
+<script>
+(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const items=[...document.querySelectorAll('section .card,section .demo-stat,section .dl,section h2,.hero .eyebrow,.hero h1,.hero .lead,.hero-cta,.meta-line')];
+ items.forEach((el,i)=>{el.classList.add('lux-reveal');el.style.setProperty('--lux-delay',((i%6)*70)+'ms')});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lux-in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
+ items.forEach(el=>reduced?el.classList.add('lux-in'):io.observe(el));
+ // NumberFlow-style count-up for plain numeric stats
+ document.querySelectorAll('.demo-stat b,.demo-stat strong,.demo-stat .num').forEach(el=>{
+   const raw=el.textContent.trim();const m=raw.match(/^(\d+(?:\.\d+)?)(.*)$/);if(!m||reduced)return;
+   const target=parseFloat(m[1]),suffix=m[2],dec=(m[1].split('.')[1]||'').length;let started=false;
+   const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||started)return;started=true;nio.disconnect();
+     const t0=performance.now(),dur=900;const tick=t=>{const p=Math.min(1,(t-t0)/dur);const eased=1-Math.pow(1-p,3);
+       el.textContent=(target*eased).toFixed(dec)+suffix;if(p<1)requestAnimationFrame(tick);else el.textContent=raw};
+     requestAnimationFrame(tick)}),{threshold:.4});nio.observe(el)});
+})();
+</script></body>
 </html>
